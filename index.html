@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社群輿情週報 W26 · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--bg2:#f7f6f3;--bg3:#f1f0ec;--tx:#1a1a18;--tx2:#5f5e5a;--tx3:#888780;--bd:rgba(0,0,0,.10);--bd2:rgba(0,0,0,.18);--r:8px;--rl:12px}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg3);color:var(--tx);line-height:1.6}.wrap{max-width:980px;margin:0 auto}
+.top-header{background:var(--bg);border-bottom:.5px solid var(--bd);padding:24px 36px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--tx3);text-transform:uppercase;margin-bottom:6px}.top-title{font-size:22px;font-weight:700;color:var(--tx)}.top-sub{font-size:12px;color:var(--tx2);font-family:'Space Mono',monospace;margin-top:4px}.top-meta{text-align:right;font-family:'Space Mono',monospace;font-size:11px;color:var(--tx3);line-height:1.8}.top-meta strong{display:block;font-size:16px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.tab-bar{background:var(--bg);border-bottom:.5px solid var(--bd);display:flex;overflow-x:auto;padding:0 36px}.tab-btn{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;padding:14px 20px;border:none;background:transparent;color:var(--tx3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}.tab-btn:hover{color:var(--tx2)}.tab-btn.active{color:var(--tx);border-bottom-color:var(--tx)}.tab-panel{display:none;padding:28px 36px}.tab-panel.active{display:block}
+.sec-label{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}.sec-label::after{content:'';flex:1;height:.5px;background:var(--bd)}.divider{height:.5px;background:var(--bd);margin:24px 0}.card{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rl);padding:18px 22px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:24px}.ov-card{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rl);padding:18px 20px}.ov-game{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--tx3);text-transform:uppercase;margin-bottom:8px}.ov-title{font-size:14px;font-weight:500;color:var(--tx);margin-bottom:10px}.ov-badge,.score-badge{display:inline-flex;font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;margin-bottom:10px}.badge-neg{background:#FCEBEB;color:#A32D2D;border:.5px solid #F7C1C1}.badge-neu{background:#FAEEDA;color:#854F0B;border:.5px solid #FAC775}.badge-pos{background:#EAF3DE;color:#3B6D11;border:.5px solid #C0DD97}
+.mini-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:var(--tx2)}.mini-label{width:26px;font-family:'Space Mono',monospace}.mini-track{flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}.mini-fill{height:100%;border-radius:3px}.fill-pos{background:#639922}.fill-neu{background:#BA7517}.fill-neg{background:#E24B4A}.mini-pct{width:28px;text-align:right;font-family:'Space Mono',monospace;font-size:11px;color:var(--tx)}.ov-note{font-size:12px;color:var(--tx2);line-height:1.7;border-top:.5px solid var(--bd);padding-top:10px;margin-top:10px}
+.sum-table{width:100%;border-collapse:collapse;font-size:13px}.sum-table th{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--tx3);text-align:left;padding:8px 12px;border-bottom:.5px solid var(--bd);background:var(--bg2)}.sum-table td{padding:10px 12px;border-bottom:.5px solid var(--bd);color:var(--tx2);vertical-align:top}.sum-table tr:last-child td{border-bottom:none}.sum-table .game-name{font-weight:500;color:var(--tx)}
+.sent-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.sent-score{display:flex;flex-direction:column;align-items:center;min-width:115px}.score-lbl{font-size:11px;color:var(--tx3);margin-bottom:8px;font-family:'Space Mono',monospace;letter-spacing:.06em}.score-badge{font-size:13px;padding:7px 16px;border-radius:6px}.score-desc{font-size:11px;color:var(--tx2);margin-top:7px;text-align:center;max-width:130px;line-height:1.5}.sent-bars{flex:1;min-width:200px}.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}.bar-lbl{font-size:12px;width:28px;color:var(--tx2);font-family:'Space Mono',monospace}.bar-track{flex:1;height:9px;background:var(--bg2);border-radius:5px;overflow:hidden}.bar-fill{height:100%;border-radius:5px}.bar-pct{font-size:13px;font-weight:500;width:34px;text-align:right;font-family:'Space Mono',monospace;color:var(--tx)}.sent-note{flex:2;min-width:200px;font-size:13px;color:var(--tx2);line-height:1.8;border-left:2px solid var(--bd2);padding-left:18px}
+.chart-wrap{position:relative;width:100%;height:210px;margin-bottom:14px}.chart-legend{display:flex;gap:18px;margin-bottom:10px;font-size:11px;color:var(--tx2);font-family:'Space Mono',monospace}.cl-item{display:flex;align-items:center;gap:5px}.cl-sw{width:10px;height:10px;border-radius:2px;flex-shrink:0}.daily-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day-card{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r);padding:10px 6px;text-align:center}.day-name{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:var(--tx3);margin-bottom:7px;letter-spacing:.03em}.day-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}.day-dot.neg{background:#E24B4A}.day-dot.neu{background:#BA7517}.day-dot.pos{background:#639922}.day-note{font-size:10px;color:var(--tx3);line-height:1.4;min-height:62px}.day-count{font-family:'Space Mono',monospace;font-size:10px;color:var(--tx2);border-top:.5px solid var(--bd);margin-top:8px;padding-top:6px;display:flex;justify-content:center;gap:8px}
+.topics-list{display:flex;flex-direction:column;gap:8px}.topic-row{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r);padding:12px 16px;display:flex;align-items:flex-start;gap:12px}.topic-rank{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--tx3);min-width:20px;padding-top:2px}.topic-body{flex:1}.topic-title{font-size:13px;font-weight:500;color:var(--tx);margin-bottom:3px}.topic-desc{font-size:12px;color:var(--tx2);line-height:1.6}.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap;display:inline-block;margin-top:4px;letter-spacing:.03em}.tag-neg{background:#FCEBEB;color:#A32D2D}.tag-neu{background:#FAEEDA;color:#854F0B}.tag-pos{background:#EAF3DE;color:#3B6D11}.risk-card{background:#FAEEDA;border:.5px solid #FAC775;border-radius:var(--r);padding:14px 16px;margin-top:10px;display:flex;gap:12px}.risk-bar{width:3px;background:#BA7517;border-radius:2px;flex-shrink:0;min-height:40px}.risk-title{font-size:13px;font-weight:500;color:#633806;margin-bottom:4px}.risk-desc{font-size:12px;color:#854F0B;line-height:1.7}
+.game-badge{display:inline-flex;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:4px;margin-bottom:10px}.gb-metal{background:#042C53;color:#B5D4F4}.gb-cookie{background:#3B1A08;color:#FAC775}.gb-sky{background:#1A0B2E;color:#CECBF6}.footer{background:var(--bg);border-top:.5px solid var(--bd);padding:16px 36px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--tx3);font-family:'Space Mono',monospace;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.top-header,.tab-panel,.footer{padding-left:18px;padding-right:18px}.tab-bar{padding:0 18px}.daily-grid{grid-template-columns:repeat(2,1fr)}.sent-wrap{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top-header"><div><div class="logo">Community Management · Weekly Intelligence</div><h1 class="top-title">社群輿情週報</h1><p class="top-sub">涵蓋期間：2026 / 06 / 22（一）— 06 / 28（日）· 3 個專案</p></div><div class="top-meta"><strong>W26 · 2026</strong>整理：Chalsy<br>僅供內部使用</div></header>
+<nav class="tab-bar"><button class="tab-btn active" onclick="switchTab('overview',this)">01 · 專案總覽</button><button class="tab-btn" onclick="switchTab('cookie',this)">02 · 薑餅人大亂鬥</button>
+  <button class="tab-btn" onclick="switchTab('metal',this)">03 · 合金彈頭：覺醒</button>
+  <button class="tab-btn" onclick="switchTab('sky',this)">04 · 天上碑 M</button></nav>
+<div id="tab-overview" class="tab-panel active"><div class="sec-label">本週三專案情緒快覽</div><div class="ov-grid">
+
+<div class="ov-card"><div class="ov-game">薑餅人大亂鬥 · LINE 官方社群</div><div class="ov-title">更新補償與新餅乾話題帶動討論，但邀請碼洗版明顯</div><div class="ov-badge badge-pos">中性偏正</div>
+<div class="mini-bars">
+<div class="mini-row"><div class="mini-label">正</div><div class="mini-track"><div class="mini-fill fill-pos" style="width:38%"></div></div><div class="mini-pct">38%</div></div>
+<div class="mini-row"><div class="mini-label">中</div><div class="mini-track"><div class="mini-fill fill-neu" style="width:47%"></div></div><div class="mini-pct">47%</div></div>
+<div class="mini-row"><div class="mini-label">負</div><div class="mini-track"><div class="mini-fill fill-neg" style="width:15%"></div></div><div class="mini-pct">15%</div></div>
+</div><div class="ov-note">本週薑餅人大亂鬥社群整體偏中性正面。友情點數活動持續帶動邀請碼分享，6/23 出現新餅乾資訊討論，6/25 維護完成後官方發放補償，玩家對新角色與抽卡仍有基本期待。不過社群內容被邀請碼大量佔據，真正攻略與組隊討論偏少；負面集中在異常帳號處理、Email 登入異常、帳號綁定不順，以及 6/28 排位賽疑似時間／Bug 問題。</div></div>
+
+<div class="ov-card"><div class="ov-game">合金彈頭：覺醒 · LINE 台港澳官方社群</div><div class="ov-title">聲量低且負面集中，玩家對新槍、客服與舊 Bug 持續不滿</div><div class="ov-badge badge-neg">偏負面</div>
+<div class="mini-bars">
+<div class="mini-row"><div class="mini-label">正</div><div class="mini-track"><div class="mini-fill fill-pos" style="width:12%"></div></div><div class="mini-pct">12%</div></div>
+<div class="mini-row"><div class="mini-label">中</div><div class="mini-track"><div class="mini-fill fill-neu" style="width:48%"></div></div><div class="mini-pct">48%</div></div>
+<div class="mini-row"><div class="mini-label">負</div><div class="mini-track"><div class="mini-fill fill-neg" style="width:40%"></div></div><div class="mini-pct">40%</div></div>
+</div><div class="ov-note">本週合金彈頭聲量偏低，但負面比例高。6/22 玩家已開始質疑是否會上新槍，並用『越來越摳』『化糞池大富翁』形容活動吸引力不足；6/24 有玩家指出賽季中仍未修關卡問題並表示再遇到就退坑；6/25 則出現對客服處理的強烈不滿。後半週多為世足、貼圖與討伐閒聊，顯示遊戲主題討論力不足。</div></div>
+
+<div class="ov-card"><div class="ov-game">天上碑 M · LINE 官方討論群</div><div class="ov-title">更新帶動養成討論，但高戰壓迫與攻城嘴砲成最大負面</div><div class="ov-badge badge-neu">中性偏負</div>
+<div class="mini-bars">
+<div class="mini-row"><div class="mini-label">正</div><div class="mini-track"><div class="mini-fill fill-pos" style="width:28%"></div></div><div class="mini-pct">28%</div></div>
+<div class="mini-row"><div class="mini-label">中</div><div class="mini-track"><div class="mini-fill fill-neu" style="width:37%"></div></div><div class="mini-pct">37%</div></div>
+<div class="mini-row"><div class="mini-label">負</div><div class="mini-track"><div class="mini-fill fill-neg" style="width:35%"></div></div><div class="mini-pct">35%</div></div>
+</div><div class="ov-note">本週天上碑 M 討論量最高，6/23～6/24 維護與蓬萊仙島更新帶動新地圖、貫通抵抗、黑血石、外功防禦等養成討論，玩家互助仍非常活躍。正面包含紅裝自動分解建議被小編記錄、柳七月打到嫦娥碎片、維護完成與新地圖討論。不過負面同樣明顯：新蓬萊被認為無課難以參與、玩家對高戰亂殺與課金壓力持續抱怨，6/27 攻城後更爆發大量公會嘴砲與人身攻擊，社群氣氛明顯惡化。</div></div>
+</div><div class="sec-label">三專案對比總表</div><div class="card" style="padding:0;overflow:hidden"><table class="sum-table"><thead><tr><th>遊戲</th><th>整體評分</th><th>主要正面</th><th>主要負面</th><th>本週最大風險</th></tr></thead><tbody>
+<tr><td class="game-name">薑餅人大亂鬥</td><td><span class="ov-badge badge-pos" style="margin:0">中性偏正</span></td><td>官方維護完成後有補償；新餅乾資訊能引起玩家討論；玩家仍持續分享邀請碼與參與友情點數活動。</td><td>邀請碼訊息洗版使有效討論降低；玩家回報 Email 登入失敗、帳號綁定流程反覆失敗、排位賽疑似 Bug；仍需要小編協助踢除異常帳號。</td><td>社群若長期被邀請碼與異常帳號訊息佔滿，會削弱正常玩家討論與互助；若登入／綁定／排位問題未快速回覆，也可能讓活躍玩家對穩定度產生疑慮。</td></tr>
+<tr><td class="game-name">合金彈頭：覺醒</td><td><span class="ov-badge badge-neg" style="margin:0">偏負面</span></td><td>仍有少量核心玩家關注新槍、更新清單、討伐與聯合作戰；6/28 有玩家互相約討伐，老玩家社交仍存在。</td><td>新槍與大富翁活動吸引力不足被批評；關卡／賽季 Bug 遲遲未修導致退坑語氣；客服處理被玩家直接評為『沒救』；大量離題聊天反映遊戲討論熱度下降。</td><td>核心玩家對內容更新與客服信任持續下滑，若新版本沒有明確亮點或修復進度，社群可能繼續轉為抱怨、退坑喊話與非遊戲話題。</td></tr>
+<tr><td class="game-name">天上碑 M</td><td><span class="ov-badge badge-neu" style="margin:0">中性偏負</span></td><td>官方小編有回應優化建議；維護與新地圖帶動討論；玩家會互相解答天蔘鬼、黑血石、外功防禦、貫通抵抗與裝備購買問題；柳七月打到嫦娥碎片帶來短暫正面情緒。</td><td>新蓬萊對無課與低戰玩家不友善；新手被建議買帳或離開，反映門檻高；6/27 攻城與掉城事件引發大規模嘲諷、人身攻擊與公會對立。</td><td>雖然社群黏著度高，但討論容易從遊戲攻略轉為公會衝突與人身攻擊；若官方不控場，群組會被攻城恩怨與高戰壓迫感主導，降低新手與中低戰玩家留下的意願。</td></tr>
+</tbody></table></div></div>
+
+<div id="tab-cookie" class="tab-panel">
+<div class="game-badge gb-cookie">薑餅人大亂鬥 · LINE 官方社群</div>
+<div class="sec-label">01 — 本週情緒總覽</div>
+<div class="card"><div class="sent-wrap"><div class="sent-score"><div class="score-lbl">整體評分</div><div class="score-badge badge-pos">中性偏正</div><div class="score-desc">更新補償與新餅乾話題帶動討論，但邀請碼洗版明顯</div></div>
+<div class="sent-bars">
+<div class="bar-row"><div class="bar-lbl">正面</div><div class="bar-track"><div class="bar-fill fill-pos" style="width:38%"></div></div><div class="bar-pct">38%</div></div>
+<div class="bar-row"><div class="bar-lbl">中性</div><div class="bar-track"><div class="bar-fill fill-neu" style="width:47%"></div></div><div class="bar-pct">47%</div></div>
+<div class="bar-row"><div class="bar-lbl">負面</div><div class="bar-track"><div class="bar-fill fill-neg" style="width:15%"></div></div><div class="bar-pct">15%</div></div>
+</div><div class="sent-note">本週薑餅人大亂鬥社群整體偏中性正面。友情點數活動持續帶動邀請碼分享，6/23 出現新餅乾資訊討論，6/25 維護完成後官方發放補償，玩家對新角色與抽卡仍有基本期待。不過社群內容被邀請碼大量佔據，真正攻略與組隊討論偏少；負面集中在異常帳號處理、Email 登入異常、帳號綁定不順，以及 6/28 排位賽疑似時間／Bug 問題。</div></div></div>
+<div class="divider"></div><div class="sec-label">02 — 每日情緒走勢（含正負討論數）</div>
+<div class="chart-legend"><div class="cl-item"><div class="cl-sw" style="background:#639922"></div>正面聲量</div><div class="cl-item"><div class="cl-sw" style="background:#E24B4A"></div>負面聲量</div></div>
+<div class="chart-wrap"><canvas id="cookieChart"></canvas></div><div class="daily-grid">
+<div class="day-card"><div class="day-name">06/22 一</div><div class="day-dot neu">→</div><div class="day-note">友情點數邀請碼為主，出現新成員與異常帳號處理。</div><div class="day-count"><span>正 3</span><span>負 1</span></div></div>
+<div class="day-card"><div class="day-name">06/23 二</div><div class="day-dot pos">＋</div><div class="day-note">新餅乾資訊被玩家分享，外型與定位引起討論。</div><div class="day-count"><span>正 5</span><span>負 0</span></div></div>
+<div class="day-card"><div class="day-name">06/24 三</div><div class="day-dot neu">→</div><div class="day-note">玩家協助標記異常帳號，並詢問更新時間；邀請碼持續出現。</div><div class="day-count"><span>正 4</span><span>負 3</span></div></div>
+<div class="day-card"><div class="day-name">06/25 四</div><div class="day-dot pos">＋</div><div class="day-note">維護完成、補償發放，玩家討論帕馬火腿餅乾與通行證碎片。</div><div class="day-count"><span>正 8</span><span>負 2</span></div></div>
+<div class="day-card"><div class="day-name">06/26 五</div><div class="day-dot neu">→</div><div class="day-note">討論量低，以新成員與邀請碼為主。</div><div class="day-count"><span>正 2</span><span>負 0</span></div></div>
+<div class="day-card"><div class="day-name">06/27 六</div><div class="day-dot neg">－</div><div class="day-note">大量邀請碼外，玩家回報 Email 登入不了。</div><div class="day-count"><span>正 4</span><span>負 4</span></div></div>
+<div class="day-card"><div class="day-name">06/28 日</div><div class="day-dot neg">－</div><div class="day-note">玩家詢問帳號綁定失敗與排位賽疑似 Bug。</div><div class="day-count"><span>正 1</span><span>負 5</span></div></div>
+</div><div class="divider"></div><div class="sec-label">03 — 本週重點事件</div><div class="topics-list">
+<div class="topic-row"><div class="topic-rank">01</div><div class="topic-body"><div class="topic-title">友情點數活動持續洗版</div><div class="topic-desc">玩家多次分享邀請碼，代表活動有參與度，但社群訊息被重複內容佔據。</div></div><span class="tag tag-neu">中性</span></div>
+<div class="topic-row"><div class="topic-rank">02</div><div class="topic-body"><div class="topic-title">新餅乾資訊引起期待</div><div class="topic-desc">6/23 玩家分享新餅乾資訊，其他玩家討論外型與可能定位。</div></div><span class="tag tag-pos">正面</span></div>
+<div class="topic-row"><div class="topic-rank">03</div><div class="topic-body"><div class="topic-title">維護完成與補償發放</div><div class="topic-desc">6/25 官方公告伺服器恢復，發放餅乾綜合召喚券與對戰寶箱。</div></div><span class="tag tag-pos">正面</span></div>
+<div class="topic-row"><div class="topic-rank">04</div><div class="topic-body"><div class="topic-title">登入／綁定／排位問題</div><div class="topic-desc">6/27～6/28 玩家回報 Email 登入不了、綁定帳號失敗、排位賽疑似 Bug。</div></div><span class="tag tag-neg">負面</span></div>
+</div><div class="risk-card"><div class="risk-bar"></div><div><div class="risk-title">本週最大風險</div><div class="risk-desc">社群若長期被邀請碼與異常帳號訊息佔滿，會削弱正常玩家討論與互助；若登入／綁定／排位問題未快速回覆，也可能讓活躍玩家對穩定度產生疑慮。</div></div></div></div>
+
+<div id="tab-metal" class="tab-panel">
+<div class="game-badge gb-metal">合金彈頭：覺醒 · LINE 台港澳官方社群</div>
+<div class="sec-label">01 — 本週情緒總覽</div>
+<div class="card"><div class="sent-wrap"><div class="sent-score"><div class="score-lbl">整體評分</div><div class="score-badge badge-neg">偏負面</div><div class="score-desc">聲量低且負面集中，玩家對新槍、客服與舊 Bug 持續不滿</div></div>
+<div class="sent-bars">
+<div class="bar-row"><div class="bar-lbl">正面</div><div class="bar-track"><div class="bar-fill fill-pos" style="width:12%"></div></div><div class="bar-pct">12%</div></div>
+<div class="bar-row"><div class="bar-lbl">中性</div><div class="bar-track"><div class="bar-fill fill-neu" style="width:48%"></div></div><div class="bar-pct">48%</div></div>
+<div class="bar-row"><div class="bar-lbl">負面</div><div class="bar-track"><div class="bar-fill fill-neg" style="width:40%"></div></div><div class="bar-pct">40%</div></div>
+</div><div class="sent-note">本週合金彈頭聲量偏低，但負面比例高。6/22 玩家已開始質疑是否會上新槍，並用『越來越摳』『化糞池大富翁』形容活動吸引力不足；6/24 有玩家指出賽季中仍未修關卡問題並表示再遇到就退坑；6/25 則出現對客服處理的強烈不滿。後半週多為世足、貼圖與討伐閒聊，顯示遊戲主題討論力不足。</div></div></div>
+<div class="divider"></div><div class="sec-label">02 — 每日情緒走勢（含正負討論數）</div>
+<div class="chart-legend"><div class="cl-item"><div class="cl-sw" style="background:#639922"></div>正面聲量</div><div class="cl-item"><div class="cl-sw" style="background:#E24B4A"></div>負面聲量</div></div>
+<div class="chart-wrap"><canvas id="metalChart"></canvas></div><div class="daily-grid">
+<div class="day-card"><div class="day-name">06/22 一</div><div class="day-dot neg">－</div><div class="day-note">玩家質疑新槍與大富翁活動，語氣明顯不滿；後續轉為股票閒聊。</div><div class="day-count"><span>正 3</span><span>負 8</span></div></div>
+<div class="day-card"><div class="day-name">06/23 二</div><div class="day-dot neu">→</div><div class="day-note">僅有新成員與踢除異常帳號，幾乎無遊戲討論。</div><div class="day-count"><span>正 0</span><span>負 0</span></div></div>
+<div class="day-card"><div class="day-name">06/24 三</div><div class="day-dot neg">－</div><div class="day-note">玩家指出賽季中關卡仍未修，表示再中一次就退坑。</div><div class="day-count"><span>正 0</span><span>負 4</span></div></div>
+<div class="day-card"><div class="day-name">06/25 四</div><div class="day-dot neg">－</div><div class="day-note">玩家批評客服沒救，並轉向推薦其他遊戲。</div><div class="day-count"><span>正 1</span><span>負 5</span></div></div>
+<div class="day-card"><div class="day-name">06/26 五</div><div class="day-dot neu">→</div><div class="day-note">世足、懷舊影片與貼圖宣傳為主，遊戲討論低。</div><div class="day-count"><span>正 2</span><span>負 0</span></div></div>
+<div class="day-card"><div class="day-name">06/27 六</div><div class="day-dot neu">→</div><div class="day-note">僅異常帳號處理，無實質討論。</div><div class="day-count"><span>正 0</span><span>負 0</span></div></div>
+<div class="day-card"><div class="day-name">06/28 日</div><div class="day-dot pos">＋</div><div class="day-note">玩家約討伐與聯合，後續以熟人玩笑互動為主。</div><div class="day-count"><span>正 3</span><span>負 0</span></div></div>
+</div><div class="divider"></div><div class="sec-label">03 — 本週重點事件</div><div class="topics-list">
+<div class="topic-row"><div class="topic-rank">01</div><div class="topic-body"><div class="topic-title">新槍與大富翁吸引力不足</div><div class="topic-desc">玩家質疑新槍何時上，並認為大富翁活動缺乏吸引力。</div></div><span class="tag tag-neg">負面</span></div>
+<div class="topic-row"><div class="topic-rank">02</div><div class="topic-body"><div class="topic-title">賽季關卡 Bug 未修</div><div class="topic-desc">6/24 玩家指出賽季中關卡仍未修，甚至表示再遇到就退坑。</div></div><span class="tag tag-neg">負面</span></div>
+<div class="topic-row"><div class="topic-rank">03</div><div class="topic-body"><div class="topic-title">客服處理不滿</div><div class="topic-desc">6/25 玩家直接批評客服沒救，延續對官方處理品質的不信任。</div></div><span class="tag tag-neg">負面</span></div>
+<div class="topic-row"><div class="topic-rank">04</div><div class="topic-body"><div class="topic-title">老玩家討伐互動仍在</div><div class="topic-desc">6/28 玩家仍會互相約討伐與聯合，熟人社交黏著仍有少量保留。</div></div><span class="tag tag-pos">正面</span></div>
+</div><div class="risk-card"><div class="risk-bar"></div><div><div class="risk-title">本週最大風險</div><div class="risk-desc">核心玩家對內容更新與客服信任持續下滑，若新版本沒有明確亮點或修復進度，社群可能繼續轉為抱怨、退坑喊話與非遊戲話題。</div></div></div></div>
+
+<div id="tab-sky" class="tab-panel">
+<div class="game-badge gb-sky">天上碑 M · LINE 官方討論群</div>
+<div class="sec-label">01 — 本週情緒總覽</div>
+<div class="card"><div class="sent-wrap"><div class="sent-score"><div class="score-lbl">整體評分</div><div class="score-badge badge-neu">中性偏負</div><div class="score-desc">更新帶動養成討論，但高戰壓迫與攻城嘴砲成最大負面</div></div>
+<div class="sent-bars">
+<div class="bar-row"><div class="bar-lbl">正面</div><div class="bar-track"><div class="bar-fill fill-pos" style="width:28%"></div></div><div class="bar-pct">28%</div></div>
+<div class="bar-row"><div class="bar-lbl">中性</div><div class="bar-track"><div class="bar-fill fill-neu" style="width:37%"></div></div><div class="bar-pct">37%</div></div>
+<div class="bar-row"><div class="bar-lbl">負面</div><div class="bar-track"><div class="bar-fill fill-neg" style="width:35%"></div></div><div class="bar-pct">35%</div></div>
+</div><div class="sent-note">本週天上碑 M 討論量最高，6/23～6/24 維護與蓬萊仙島更新帶動新地圖、貫通抵抗、黑血石、外功防禦等養成討論，玩家互助仍非常活躍。正面包含紅裝自動分解建議被小編記錄、柳七月打到嫦娥碎片、維護完成與新地圖討論。不過負面同樣明顯：新蓬萊被認為無課難以參與、玩家對高戰亂殺與課金壓力持續抱怨，6/27 攻城後更爆發大量公會嘴砲與人身攻擊，社群氣氛明顯惡化。</div></div></div>
+<div class="divider"></div><div class="sec-label">02 — 每日情緒走勢（含正負討論數）</div>
+<div class="chart-legend"><div class="cl-item"><div class="cl-sw" style="background:#639922"></div>正面聲量</div><div class="cl-item"><div class="cl-sw" style="background:#E24B4A"></div>負面聲量</div></div>
+<div class="chart-wrap"><canvas id="skyChart"></canvas></div><div class="daily-grid">
+<div class="day-card"><div class="day-name">06/22 一</div><div class="day-dot neu">→</div><div class="day-note">紅裝自動分解建議被小編記錄；柳七月打到嫦娥碎片，後續轉入高戰亂殺話題。</div><div class="day-count"><span>正 14</span><span>負 10</span></div></div>
+<div class="day-card"><div class="day-name">06/23 二</div><div class="day-dot pos">＋</div><div class="day-note">官方發布 6/24 維護公告與蓬萊仙島更新資訊，玩家期待新地圖。</div><div class="day-count"><span>正 18</span><span>負 6</span></div></div>
+<div class="day-card"><div class="day-name">06/24 三</div><div class="day-dot neu">→</div><div class="day-note">維護完成，新蓬萊與貫通抵抗門檻引發討論；黑血石問題有玩家協助解答。</div><div class="day-count"><span>正 24</span><span>負 16</span></div></div>
+<div class="day-card"><div class="day-name">06/25 四</div><div class="day-dot pos">＋</div><div class="day-note">外功、防禦、護身、抵抗等養成問題被詳細解答，攻略互助氛圍強。</div><div class="day-count"><span>正 20</span><span>負 6</span></div></div>
+<div class="day-card"><div class="day-name">06/26 五</div><div class="day-dot neg">－</div><div class="day-note">新手詢問玩法時被建議買帳或離開，顯示遊戲門檻與課金壓力高。</div><div class="day-count"><span>正 5</span><span>負 12</span></div></div>
+<div class="day-card"><div class="day-name">06/27 六</div><div class="day-dot neg">－</div><div class="day-note">阿隆裝備事件先帶動互助與玩笑，晚間攻城掉城爆發大量嘴砲與公會對立。</div><div class="day-count"><span>正 60</span><span>負 130</span></div></div>
+<div class="day-card"><div class="day-name">06/28 日</div><div class="day-dot neg">－</div><div class="day-note">攻城嘴砲延續，群內仍有人身攻擊與對立嘲諷。</div><div class="day-count"><span>正 2</span><span>負 24</span></div></div>
+</div><div class="divider"></div><div class="sec-label">03 — 本週重點事件</div><div class="topics-list">
+<div class="topic-row"><div class="topic-rank">01</div><div class="topic-body"><div class="topic-title">蓬萊仙島更新帶動討論</div><div class="topic-desc">6/23 公告與 6/24 維護完成後，玩家集中討論新圖、掉落與進入門檻。</div></div><span class="tag tag-pos">正面</span></div>
+<div class="topic-row"><div class="topic-rank">02</div><div class="topic-body"><div class="topic-title">貫通抵抗與養成門檻</div><div class="topic-desc">新蓬萊被認為需要貫通抵抗，無課或低戰玩家參與門檻偏高。</div></div><span class="tag tag-neg">負面</span></div>
+<div class="topic-row"><div class="topic-rank">03</div><div class="topic-body"><div class="topic-title">玩家攻略互助仍強</div><div class="topic-desc">玩家會詳細回答黑血石、外功、防禦、護身、抵抗、寶石等問題。</div></div><span class="tag tag-pos">正面</span></div>
+<div class="topic-row"><div class="topic-rank">04</div><div class="topic-body"><div class="topic-title">攻城掉城引發公會對立</div><div class="topic-desc">6/27 晚間攻城結果引爆大量嘲諷、嘴砲與人身攻擊，是本週最大負面事件。</div></div><span class="tag tag-neg">負面</span></div>
+</div><div class="risk-card"><div class="risk-bar"></div><div><div class="risk-title">本週最大風險</div><div class="risk-desc">雖然社群黏著度高，但討論容易從遊戲攻略轉為公會衝突與人身攻擊；若官方不控場，群組會被攻城恩怨與高戰壓迫感主導，降低新手與中低戰玩家留下的意願。</div></div></div></div>
+
+<footer class="footer"><span>社群輿情週報 · W26 · 2026 · 3 個專案</span><span>資料來源：LINE 官方社群 · 僅供內部使用 · Chalsy</span></footer>
+</div>
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id !== 'overview') buildChart(id);
+}
+const chartData = {"cookie": {"labels": ["06/22", "06/23", "06/24", "06/25", "06/26", "06/27", "06/28"], "pos": [3, 5, 4, 8, 2, 4, 1], "neg": [1, 0, 3, 2, 0, 4, 5]}, "metal": {"labels": ["06/22", "06/23", "06/24", "06/25", "06/26", "06/27", "06/28"], "pos": [3, 0, 0, 1, 2, 0, 3], "neg": [8, 0, 4, 5, 0, 0, 0]}, "sky": {"labels": ["06/22", "06/23", "06/24", "06/25", "06/26", "06/27", "06/28"], "pos": [14, 18, 24, 20, 5, 60, 2], "neg": [10, 6, 16, 6, 12, 130, 24]}};
+const chartObjs = {};
+const chartOpts = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+    y:{min:0, suggestedMax:140, ticks:{color:'rgba(0,0,0,.35)',font:{size:10,family:"Space Mono"}}, grid:{color:'rgba(0,0,0,.07)'}},
+    x:{ticks:{color:'rgba(0,0,0,.35)',font:{size:10,family:"Space Mono"},maxRotation:0}, grid:{display:false}}
+  }
+};
+function buildChart(id) {
+  if (chartObjs[id]) return;
+  const d = chartData[id];
+  const c = document.getElementById(id + 'Chart');
+  if (!c) return;
+  chartObjs[id] = new Chart(c, {
+    type:'line',
+    data:{labels:d.labels,datasets:[
+      {label:'正面討論數',data:d.pos,borderColor:'#639922',backgroundColor:'rgba(99,153,34,.08)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#639922',pointBorderColor:'#fff',pointBorderWidth:2,tension:.4,fill:true},
+      {label:'負面討論數',data:d.neg,borderColor:'#E24B4A',backgroundColor:'rgba(226,75,74,.07)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#E24B4A',pointBorderColor:'#fff',pointBorderWidth:2,tension:.4,fill:true}
+    ]},
+    options:chartOpts
+  });
+}
+</script>
+</body></html>
